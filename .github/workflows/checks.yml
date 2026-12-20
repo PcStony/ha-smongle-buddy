@@ -1,0 +1,71 @@
+name: Smongle Buddy checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+      - run: python -I -B tests/test_offline.py -v
+  linux-pty:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+      - run: python -I -B tests/test_linux_pty.py -v
+  home-assistant:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+      - name: Create isolated Core environment
+        run: |
+          python -m venv "$RUNNER_TEMP/ha"
+          source "$RUNNER_TEMP/ha/bin/activate"
+          python -m pip install -r tests/ha/requirements.txt
+          python -m pip check
+          python -m pip list | grep -Ei 'homeassistant|pytest-asyncio'
+      - name: Core config flow, PTY and legacy registry
+        run: |
+          source "$RUNNER_TEMP/ha/bin/activate"
+          python -m pytest -v --asyncio-mode=auto tests/ha
+
+  hassfest:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: home-assistant/actions/hassfest@master
+
+  hacs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: hacs/action@main
+        with:
+          category: integration
+          comment: 'false'
