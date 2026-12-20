@@ -119,7 +119,9 @@ New entries enable 16 sensors by default or 21 with community data. Community na
 
 ## Ubuntu und Home Assistant
 
-[Phase 3B – Prüfplan und offene Nachweise](PHASE3B.md). Die GitHub-Jobs sind vorbereitet und noch nicht ausgeführt. Run Core tests separately from the mocked offline suite.
+[Testlauf 2 und Uploadplan](TEST-RUN-2.md) · [Ursprünglicher Prüfplan](PHASE3B.md). Laut Rückmeldung bestanden in Lauf 1 die Offline- und Linux-Tests. Der Core-Job scheiterte bei der Installation, Hassfest meldete Befunde. HACS konnte das private Repository nicht prüfen. Die Korrekturen warten auf den nächsten Ubuntu-Lauf.
+
+Run the Core tests with `python -m pytest -c pytest.ini -v tests/ha` in a fresh test environment. Keep mocked offline tests in a separate process. HACS validation is skipped for private repositories and remains unverified.
 
 ## Lokale Tests
 

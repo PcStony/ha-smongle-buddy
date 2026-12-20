@@ -5,12 +5,13 @@ import os
 from types import SimpleNamespace
 
 import pytest
+import voluptuous as vol
 from homeassistant import config_entries
 from homeassistant.data_entry_flow import FlowResultType
 from homeassistant.helpers import device_registry as dr, entity_registry as er
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
-from custom_components.smongle_buddy import config_flow, reader
+from custom_components.smongle_buddy import CONFIG_SCHEMA, config_flow, reader
 
 DOMAIN = "smongle_buddy"
 PORT = "/dev/ttyUSB987"
@@ -25,7 +26,19 @@ EG = {"eg_name", "eg_live_w", "eg_today_export_percent", "eg_today_import_percen
 DIAG = {"status", "last_update", "buddy_rssi_dbm", "smongle_rssi_dbm", "received", "connection"}
 ALL = HOME | EG | DIAG
 DISABLED = {"last_update", "eg_name", "eg_today_import_15min_wh", "eg_today_export_15min_wh"}
-pytestmark = pytest.mark.usefixtures("enable_custom_integrations")
+
+
+def test_yaml_schema():
+    unrelated = {"homeassistant": {"name": "Synthetic"}}
+    assert CONFIG_SCHEMA({}) == {}
+    assert CONFIG_SCHEMA(unrelated) == unrelated
+    for settings in ({"serial_port": PORT}, {"serial_port": PORT, "push_interval": 15}):
+        config = {**unrelated, DOMAIN: settings}
+        assert CONFIG_SCHEMA(config) == config
+    for bad in [None, {}, {"serial_port": "/tmp/file"}, {"serial_port": 42},
+                *({"serial_port": PORT, "push_interval": n} for n in (False, 0, 16, 1.5, "1"))]:
+        with pytest.raises(vol.Invalid):
+            CONFIG_SCHEMA({DOMAIN: bad})
 
 
 class Buddy:
@@ -133,6 +146,24 @@ async def test_setup(hass, buddy, minutes, community):
     await hass.async_block_till_done()
     await until(lambda: hass.data[DOMAIN].interval == 7)
     assert registry(hass, entry).keys() == rows.keys()
+
+
+async def test_yaml_import(hass, buddy):
+    from homeassistant.setup import async_setup_component
+
+    config = {DOMAIN: {"serial_port": PORT, "push_interval": 5}}
+    assert await async_setup_component(hass, DOMAIN, config)
+    await hass.async_block_till_done()
+    entries = hass.config_entries.async_entries(DOMAIN)
+    assert len(entries) == 1
+    entry = entries[0]
+    assert entry.source == config_entries.SOURCE_IMPORT
+    assert entry.unique_id == "buddy_usb"
+    assert entry.data["serial_port"] == PORT
+    assert entry.data["push_interval"] == 5
+    assert entry.state is config_entries.ConfigEntryState.LOADED
+    assert hass.data[DOMAIN].timeout == 660
+    assert len(registry(hass, entry)) == 25
 
 
 async def test_legacy_registry(hass, buddy):

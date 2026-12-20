@@ -1,5 +1,7 @@
 # Phase 3B · Privates Testpaket für 1.1.0-beta.2
 
+> Historischer Plan vor Lauf 1. Für den aktuellen Stand gilt [Testlauf 2](TEST-RUN-2.md). Das alte Plugin und die früheren Startanweisungen unten gehören zum damaligen Versuch. HACS ist im privaten Repository übersprungen.
+
 **Stand vor dem ersten GitHub-Lauf.** Das Paket ist zur Erprobung vorgesehen. Es gibt keine Freigabe zur Veröffentlichung. Die Komponenten-Dateien unter custom_components bleiben gegenüber dem Beta-2-Archiv unverändert. PHASE3.md und REVIEW.md beschreiben frühere Prüfstände.
 
 ## Lokaler Befund

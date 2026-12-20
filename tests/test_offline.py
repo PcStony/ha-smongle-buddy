@@ -45,7 +45,8 @@ module("homeassistant.components")
 module("homeassistant.components.sensor", SensorEntity=type("Entity", (), {"hass": None}))
 module("homeassistant.helpers")
 module("homeassistant.helpers.entity", EntityCategory=types.SimpleNamespace(DIAGNOSTIC="diagnostic"))
-module("voluptuous", Schema=lambda v: v, Required=lambda k, **kw: k, Optional=str, In=tuple)
+module("voluptuous", Schema=lambda v, **kw: v, Required=lambda k, **kw: k,
+       Optional=str, In=tuple, ALLOW_EXTRA=object(), Invalid=ValueError)
 for name in ("termios", "tty", "fcntl"):
     module(name, TCSANOW=0, TIOCEXCL=1, TIOCNXCL=2, LOCK_EX=4, LOCK_NB=8,
            flock=Mock(), ioctl=Mock(), setraw=Mock())
