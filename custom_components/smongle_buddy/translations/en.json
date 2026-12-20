@@ -1,0 +1,124 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Smongle Buddy",
+        "data": {
+          "serial_port": "USB port",
+          "community": "Enable community data",
+          "manual": "Manual path (overrides selection)",
+          "push_interval": "Expected PUSH interval (minutes)"
+        }
+      }
+    },
+    "error": {
+      "invalid_port": "Select or enter a valid serial device path.",
+      "invalid_interval": "Select 1 to 15 minutes."
+    },
+    "abort": {
+      "invalid_port": "Select or enter a valid serial device path.",
+      "already_configured": "Already configured.",
+      "invalid_interval": "Select 1 to 15 minutes."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "serial_port": "USB port",
+          "community": "Enable community data",
+          "push_interval": "Expected PUSH interval (minutes)"
+        }
+      }
+    },
+    "error": {
+      "invalid_port": "Select or enter a valid serial device path.",
+      "invalid_interval": "Select 1 to 15 minutes."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "home_live_w": {
+        "name": "Meter point power"
+      },
+      "home_l1_voltage_v": {
+        "name": "Voltage L1"
+      },
+      "home_l2_voltage_v": {
+        "name": "Voltage L2"
+      },
+      "home_l3_voltage_v": {
+        "name": "Voltage L3"
+      },
+      "home_l1_current_a": {
+        "name": "Current L1"
+      },
+      "home_l2_current_a": {
+        "name": "Current L2"
+      },
+      "home_l3_current_a": {
+        "name": "Current L3"
+      },
+      "home_counter_import_wh": {
+        "name": "Import meter"
+      },
+      "home_counter_export_wh": {
+        "name": "Export meter"
+      },
+      "home_today_energy_import_wh": {
+        "name": "Import today"
+      },
+      "home_today_energy_export_wh": {
+        "name": "Export today"
+      },
+      "eg_name": {
+        "name": "Community name"
+      },
+      "eg_live_w": {
+        "name": "Community power (raw)"
+      },
+      "eg_today_export_percent": {
+        "name": "Community export share today"
+      },
+      "eg_today_import_percent": {
+        "name": "Community import share today"
+      },
+      "eg_today_energy_export_wh": {
+        "name": "Community export today"
+      },
+      "eg_today_energy_import_wh": {
+        "name": "Community import today"
+      },
+      "eg_today_export_15min_wh": {
+        "name": "Community export intervals"
+      },
+      "eg_today_import_15min_wh": {
+        "name": "Community import intervals"
+      },
+      "status": {
+        "name": "Device status"
+      },
+      "last_update": {
+        "name": "Source time (raw)"
+      },
+      "buddy_rssi_dbm": {
+        "name": "Buddy signal"
+      },
+      "smongle_rssi_dbm": {
+        "name": "Smongle signal"
+      },
+      "received": {
+        "name": "Last packet received"
+      },
+      "connection": {
+        "name": "Connection"
+      }
+    }
+  },
+  "services": {
+    "restart_reader": {
+      "name": "Restart reader",
+      "description": "Reopens the serial port."
+    }
+  }
+}

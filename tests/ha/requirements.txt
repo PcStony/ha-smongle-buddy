@@ -1,0 +1,3 @@
+# pip resolves the matching community test plugin for this exact Core release.
+homeassistant==2026.12.3
+pytest-homeassistant-custom-component>=0.13,<0.14

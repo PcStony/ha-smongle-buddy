@@ -1,0 +1,3 @@
+restart_reader:
+  name: Restart reader
+  description: Reopen the local serial receiver.

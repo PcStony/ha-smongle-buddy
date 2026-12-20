@@ -1,0 +1,124 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Smongle Buddy",
+        "data": {
+          "serial_port": "USB-Anschluss",
+          "community": "Gemeinschaftsdaten aktivieren",
+          "manual": "Manueller Pfad (hat Vorrang)",
+          "push_interval": "Erwartetes PUSH-Intervall (Minuten)"
+        }
+      }
+    },
+    "error": {
+      "invalid_port": "Bitte einen gültigen USB-Gerätepfad auswählen oder eingeben.",
+      "invalid_interval": "Bitte 1 bis 15 Minuten wählen."
+    },
+    "abort": {
+      "invalid_port": "Bitte einen gültigen USB-Gerätepfad auswählen oder eingeben.",
+      "already_configured": "Bereits eingerichtet.",
+      "invalid_interval": "Bitte 1 bis 15 Minuten wählen."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "serial_port": "USB-Anschluss",
+          "community": "Gemeinschaftsdaten aktivieren",
+          "push_interval": "Erwartetes PUSH-Intervall (Minuten)"
+        }
+      }
+    },
+    "error": {
+      "invalid_port": "Bitte einen gültigen USB-Gerätepfad auswählen oder eingeben.",
+      "invalid_interval": "Bitte 1 bis 15 Minuten wählen."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "home_live_w": {
+        "name": "Leistung am Zählpunkt"
+      },
+      "home_l1_voltage_v": {
+        "name": "Spannung L1"
+      },
+      "home_l2_voltage_v": {
+        "name": "Spannung L2"
+      },
+      "home_l3_voltage_v": {
+        "name": "Spannung L3"
+      },
+      "home_l1_current_a": {
+        "name": "Strom L1"
+      },
+      "home_l2_current_a": {
+        "name": "Strom L2"
+      },
+      "home_l3_current_a": {
+        "name": "Strom L3"
+      },
+      "home_counter_import_wh": {
+        "name": "Zählerstand Bezug"
+      },
+      "home_counter_export_wh": {
+        "name": "Zählerstand Einspeisung"
+      },
+      "home_today_energy_import_wh": {
+        "name": "Bezug heute"
+      },
+      "home_today_energy_export_wh": {
+        "name": "Einspeisung heute"
+      },
+      "eg_name": {
+        "name": "Gemeinschaft Name"
+      },
+      "eg_live_w": {
+        "name": "Gemeinschaft Leistung (Rohwert)"
+      },
+      "eg_today_export_percent": {
+        "name": "Gemeinschaft Exportanteil heute"
+      },
+      "eg_today_import_percent": {
+        "name": "Gemeinschaft Importanteil heute"
+      },
+      "eg_today_energy_export_wh": {
+        "name": "Gemeinschaft Export heute"
+      },
+      "eg_today_energy_import_wh": {
+        "name": "Gemeinschaft Import heute"
+      },
+      "eg_today_export_15min_wh": {
+        "name": "Gemeinschaft Export Viertelstunden"
+      },
+      "eg_today_import_15min_wh": {
+        "name": "Gemeinschaft Import Viertelstunden"
+      },
+      "status": {
+        "name": "Gerätestatus"
+      },
+      "last_update": {
+        "name": "Quellzeit (Rohwert)"
+      },
+      "buddy_rssi_dbm": {
+        "name": "Buddy Signalstärke"
+      },
+      "smongle_rssi_dbm": {
+        "name": "Smongle Signalstärke"
+      },
+      "received": {
+        "name": "Letzter Paketempfang"
+      },
+      "connection": {
+        "name": "Verbindung"
+      }
+    }
+  },
+  "services": {
+    "restart_reader": {
+      "name": "Empfänger neu starten",
+      "description": "Öffnet den Anschluss erneut."
+    }
+  }
+}
