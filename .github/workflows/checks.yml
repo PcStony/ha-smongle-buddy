@@ -46,11 +46,12 @@ jobs:
           source "$RUNNER_TEMP/ha/bin/activate"
           python -m pip install -r tests/ha/requirements.txt
           python -m pip check
+          python -c "from importlib.metadata import version; assert version('homeassistant') == version('pytest-homeassistant') == '2026.12.3'"
           python -m pip list | grep -Ei 'homeassistant|pytest-asyncio'
       - name: Core config flow, PTY and legacy registry
         run: |
           source "$RUNNER_TEMP/ha/bin/activate"
-          python -m pytest -v --asyncio-mode=auto tests/ha
+          python -m pytest -c pytest.ini -v tests/ha
 
   hassfest:
     runs-on: ubuntu-24.04
@@ -62,6 +63,8 @@ jobs:
       - uses: home-assistant/actions/hassfest@master
 
   hacs:
+    # Private repositories cannot be validated. Keep this job visibly skipped.
+    if: github.event.repository.visibility == 'public'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
