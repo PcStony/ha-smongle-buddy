@@ -1,6 +1,6 @@
 # Smongle Buddy · 1.1.0-beta.2
 
-**Unabhängiges Community-Projekt · unveröffentlichte Beta.** Dieses Projekt ist keine offizielle Integration des Smongle-Herstellers oder des Home-Assistant-Projekts. Die Produktnamen beschreiben die Kompatibilität. Eine Unterstützung oder Freigabe durch die genannten Anbieter wird nicht behauptet. Markenrechte bleiben bei den jeweiligen Berechtigten.
+**Unabhängiges Community-Projekt · öffentliche Entwickler-Beta.** Dieses Projekt ist keine offizielle Integration des Smongle-Herstellers oder des Home-Assistant-Projekts. Die Produktnamen beschreiben die Kompatibilität. Eine Unterstützung oder Freigabe durch die genannten Anbieter wird nicht behauptet. Markenrechte bleiben bei den jeweiligen Berechtigten.
 
 **[MIT-Lizenz](LICENSE) · Copyright (c) 2026 AS-TECHX.** Für Hardware und Cloud-Dienste gelten die Bedingungen des Anbieters. [Rechteprüfung](RIGHTS-REVIEW.md) · [Drittkomponenten](THIRD_PARTY_LICENSES.md)
 
@@ -8,7 +8,7 @@
 
 ## Deutsch
 
-**Vorläufige Anleitung für 1.1.0-beta.2.** Der gesamte Ablauf mit Marketplace oder HACS und echter Hardware wurde noch nicht praktisch getestet. Die Beta ist unveröffentlicht. Menütexte können je nach Version abweichen.
+**Vorläufige Anleitung für 1.1.0-beta.2.** Der gesamte Ablauf mit Marketplace oder HACS und echter Hardware wurde noch nicht praktisch getestet. Der Quellcode wird als Entwickler-Beta bereitgestellt: [GitHub](https://github.com/PcStony/ha-smongle-buddy). Eine Aufnahme in den Marketplace- oder HACS-Katalog wird nicht behauptet. Menütexte können je nach Version abweichen.
 
 ### Vor dem Kauf oder einer Freischaltung
 
@@ -52,10 +52,10 @@ Die Pfeile zeigen den Datenweg. **Lokal ist der letzte Abschnitt über USB.** De
 3. **Rechner vorbereiten.** Du brauchst eine laufende Home-Assistant-Installation, Zugriff auf die Einstellungen und einen freien USB-Datenanschluss. Verbinde den Buddy per USB-C-Datenkabel mit dem Rechner, auf dem Home Assistant läuft. Ein Ladegerät allein oder ein reines Ladekabel versorgt den Buddy nur mit Strom.
 4. **USB sichtbar machen.** Bei direkter Installation prüfe, ob das System den seriellen Anschluss erkennt. Bei einer virtuellen Maschine weise das USB-Gerät der HA-VM zu. Bei einem Container muss der Gerätepfad im Container mit den erforderlichen Rechten verfügbar sein. Wähle später den dort sichtbaren Pfad.
 
-### Einrichtung nach einer späteren Freigabe
+### Einrichtung der Entwickler-Beta
 
-1. **Installationsweg wählen.** Aktuell gibt es noch keine öffentliche URL. Die folgenden Wege sind für eine spätere Freigabe vorgesehen.
-   - **Home Assistant ab 2026.11.** Unter [Einstellungen → Marketplace](https://www.home-assistant.io/integrations/marketplace/) nach dem Projekt suchen. Vor der Katalogaufnahme über „Add from link“ die öffentliche GitHub-URL hinzufügen. Dafür GitHub im Marketplace verbinden. Integration auswählen und installieren.
+1. **Installationsweg wählen.** Repository: https://github.com/PcStony/ha-smongle-buddy. Die folgenden Installationswege sind noch nicht praktisch bestätigt.
+   - **Home Assistant ab 2026.11.** Unter [Einstellungen → Marketplace](https://www.home-assistant.io/integrations/marketplace/) über „Add from link“ die oben genannte GitHub-URL hinzufügen. Dafür GitHub im Marketplace verbinden. Integration auswählen und installieren.
    - **Home Assistant bis 2026.10 mit separatem HACS.** Nur für später bestätigte Versionspaare. In HACS unter ⋮ → Benutzerdefinierte Repositories die öffentliche URL als Integration hinzufügen und herunterladen. Ältere HACS-Versionen wurden nicht praktisch geprüft.
    - Bei Aufforderung Home Assistant neu starten. Öffnet sich der Einrichtungsdialog direkt, mit Schritt 3 fortfahren.
 2. **Integration.** Öffne Einstellungen → Geräte & Dienste → Integration hinzufügen → Smongle Buddy. Pro HA-Instanz ist ein Buddy vorgesehen.
@@ -76,9 +76,9 @@ Neue UI-Einträge ohne EG umfassen 17 Entitätsdefinitionen. Davon sind 16 stand
 
 ## English
 
-**Independent community project, unreleased beta.** This is unofficial software. Product names identify compatibility. No endorsement by the Smongle manufacturer or Home Assistant is claimed. Trademarks remain with their respective holders. Licensed under the [MIT License](LICENSE). Copyright (c) 2026 AS-TECHX. Hardware and cloud services are subject to separate provider terms. See [rights review](RIGHTS-REVIEW.md) and [third-party components](THIRD_PARTY_LICENSES.md).
+**Independent community project, public development beta.** This is unofficial software. Product names identify compatibility. No endorsement by the Smongle manufacturer or Home Assistant is claimed. Trademarks remain with their respective holders. Licensed under the [MIT License](LICENSE). Copyright (c) 2026 AS-TECHX. Hardware and cloud services are subject to separate provider terms. See [rights review](RIGHTS-REVIEW.md) and [third-party components](THIRD_PARTY_LICENSES.md).
 
-**Provisional guide for 1.1.0-beta.2.** This local beta is unreleased. The full installation with Marketplace or HACS and physical hardware has not been tested. Menu labels may vary. One Buddy is supported per HA instance.
+**Provisional guide for 1.1.0-beta.2.** Source code is provided as a development beta on [GitHub](https://github.com/PcStony/ha-smongle-buddy). No Marketplace or HACS catalog listing is claimed. The full installation with Marketplace or HACS and physical hardware has not been tested. Menu labels may vary. One Buddy is supported per HA instance.
 
 ### Check before buying or subscribing
 
@@ -101,10 +101,10 @@ See the [bilingual connection diagram](#anschlussdiagramm--connection-diagram). 
 3. You need a working Home Assistant installation, access to settings and a free USB data port. Connect the Buddy to the HA host using a USB-C **data** cable. A charger or charge-only cable supplies power alone.
 4. Check that the host detects a serial port. For a virtual machine, assign the USB device to the HA guest. For a container, expose the device with appropriate permissions. Use the path visible inside the guest or container.
 
-### Install after release
+### Install the development beta
 
-1. **Choose the installation route.** No public release URL is available yet.
-   - **Home Assistant 2026.11 or later.** Open [Settings → Marketplace](https://www.home-assistant.io/integrations/marketplace/). Search the catalog or connect GitHub and use Add from link with the future public repository URL. Select the integration and install it.
+1. **Choose the installation route.** Repository: https://github.com/PcStony/ha-smongle-buddy. The following installation routes have not yet been verified in practice.
+   - **Home Assistant 2026.11 or later.** Open [Settings → Marketplace](https://www.home-assistant.io/integrations/marketplace/). Connect GitHub and use Add from link with the repository URL above. Select the integration and install it.
    - **Home Assistant up to 2026.10 with standalone HACS.** Only for version pairs confirmed later. Under ⋮ → Custom repositories, add the public URL as an Integration and download it. Older HACS versions are untested.
    - Restart if prompted. If setup opens automatically, continue with step 3.
 2. Choose Settings → Devices & services → Add integration → Smongle Buddy.
@@ -119,9 +119,11 @@ New entries enable 16 sensors by default or 21 with community data. Community na
 
 ## Ubuntu und Home Assistant
 
-[Testlauf 2 und Uploadplan](TEST-RUN-2.md) · [Ursprünglicher Prüfplan](PHASE3B.md). Laut Rückmeldung bestanden in Lauf 1 die Offline- und Linux-Tests. Der Core-Job scheiterte bei der Installation, Hassfest meldete Befunde. HACS konnte das private Repository nicht prüfen. Die Korrekturen warten auf den nächsten Ubuntu-Lauf.
+[Testlauf 2 und Uploadplan](TEST-RUN-2.md) · [Ursprünglicher Prüfplan](PHASE3B.md). GitHub Actions [Testlauf #4](https://github.com/PcStony/ha-smongle-buddy/actions) (Commit `b3ea11a`, 20.12.2026): Offline, Linux-PTY, Home Assistant (2026.12.3) und Hassfest erfolgreich. HACS wurde im privaten Repository bewusst übersprungen und ist noch nicht bestätigt. Der abschließende Hardwaretest steht aus. Die Rechteprüfung dokumentiert weiterhin offene Hersteller-, Marken- und API-Bedingungen; eine Herstellerfreigabe wird nicht behauptet.
 
-Run the Core tests with `python -m pytest -c pytest.ini -v tests/ha` in a fresh test environment. Keep mocked offline tests in a separate process. HACS validation is skipped for private repositories and remains unverified.
+GitHub Actions run #4 (commit `b3ea11a`, 2026-12-20): offline, Linux PTY, Home Assistant (2026.12.3) and Hassfest checks passed. HACS was skipped while the repository was private and remains unverified. Final hardware testing is pending. The rights review records unresolved manufacturer, trademark and API terms; no manufacturer approval is claimed.
+
+Run the Core tests with `python -m pytest -c pytest.ini -v tests/ha` in a fresh test environment. Keep mocked offline tests in a separate process. HACS validation was skipped in run #4 because the repository was private; public validation remains pending.
 
 ## Lokale Tests
 
