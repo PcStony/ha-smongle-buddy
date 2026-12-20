@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.coverage
+.env*
+*.log
+*.db*
+*.zip
+.storage/
+secrets.yaml
+configuration.yaml
+*.bak
+*.pem
+*.key
