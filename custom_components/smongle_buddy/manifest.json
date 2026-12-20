@@ -1,11 +1,11 @@
 {
   "domain": "smongle_buddy",
   "name": "Smongle Buddy",
-  "codeowners": [],
+  "codeowners": ["@PcStony"],
   "config_flow": true,
-  "documentation": "https://example.invalid/ha-smongle-buddy",
+  "documentation": "https://github.com/PcStony/ha-smongle-buddy",
   "iot_class": "local_push",
-  "issue_tracker": "https://example.invalid/ha-smongle-buddy/issues",
+  "issue_tracker": "https://github.com/PcStony/ha-smongle-buddy/issues",
   "requirements": [],
   "version": "1.1.0-beta.2"
 }
