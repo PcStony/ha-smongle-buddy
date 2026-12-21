@@ -1,3 +1,6 @@
 # Keep Core and its official test plugin on the same release.
 homeassistant==2026.12.3
 pytest-homeassistant==2026.12.3
+
+# Pin the compatible Bluetooth test dependency.
+habluetooth==7.2.1
